@@ -59,9 +59,13 @@ const handleBooking = (e)=> {
             <span>{movie.Genre} </span>
           </p>
 
-        <p className="my-4  text-gray-700 dark:text-white">
+          <p className="my-4  text-gray-700 dark:text-white">
             <span className="text-base mr-2 font-bold">Releasing in </span>
             <span>{movie.releaseDate} </span>
+          </p>
+          <p className="my-4  text-gray-700 dark:text-white">
+            <span className="text-base mr-2 font-bold">Pay : </span>
+            <span>{movie.price} </span>
           </p>
           <button onClick= {handleBooking}className="text-white bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Book Now!</button>
       </section>

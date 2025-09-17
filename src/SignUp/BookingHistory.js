@@ -18,7 +18,7 @@ const BookingHistory = () => {
       try {
         const q = query(
           collection(db, "bookings"),
-          where("uid", "==", user.id)
+          where("id", "==", user.id)
         
         );
 
@@ -72,9 +72,9 @@ if (loading) {
       </h2>
 
       {bookings.length > 0 ? (
-        bookings.map((b) => (
+        bookings.map((b, index) => (
           <div
-            key={b.id}
+            key={index}
             className="p-4 mb-4 border border-gray-300 rounded-md dark:border-slate-700 dark:text-slate-200" >
               
             <p className="font-bold">

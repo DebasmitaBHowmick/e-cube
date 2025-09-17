@@ -4,19 +4,32 @@ const bookingSlice = createSlice({
     name: "booking",
     initialState: {
         currentBooking: null,
-        bookingHistory: []
+        bookingHistory: [],
+        total: []
     },
     reducers: {
         currentBooking: (state, action) => {
-        state.currentBooking = action.payload;
-        state.bookingHistory.push(action.payload)
+        const {movie, event, date, time, seats, pricePerSeats, theatre } = action.payload;
+
+        const totalPrice = seats * pricePerSeats
+        state.currentBooking = {movie, event, date, time, seats, pricePerSeats, theatre };
+        state.total = totalPrice;
+        
     },
+    bookMarkSaved: (state)=> {
+        if (state.currentBooking){
+            state.currentBooking.saved = true
+        }
+    },
+
     clearBooking: (state) => {
         state.currentBooking = null
-    }
+        state.total = 0;
+    },
+    
 }
     
 })
 
-export const {currentBooking, clearBooking} = bookingSlice.actions;
+export const {currentBooking, bookMarkSaved, clearBooking} = bookingSlice.actions;
 export default bookingSlice.reducer

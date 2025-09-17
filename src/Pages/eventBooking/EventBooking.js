@@ -17,9 +17,13 @@ const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
 const [seats, setSeats] = useState(1);
 const [time, setTime] = useState("10:00 AM");
 const [open, setOpen] = useState(false);
+const [theatre, setTheatre] = useState("Stein Auditorium")
 
 const dispatch = useDispatch()
 const {user} = useSelector(state => state.auth);
+
+// Calculate total price for seats
+const total = seats * (event?.price || 0);
 
 
 const handleSubmitEvent=(e)=> {
@@ -28,12 +32,23 @@ const handleSubmitEvent=(e)=> {
   if(!user){
     toast.info("Please login to book your tickets");
    handleLogin()
-  } else{
-  const eventBooking = {event: event.name, date, time, seats};
+   return
+  } 
+
+  const eventBooking = {
+    event: event.name, 
+    date, 
+    time, 
+    seats,
+    theatre, 
+    pricePerSeats: event.price,
+    total};
+
   dispatch(currentBooking(eventBooking));
-  toast.success("Yahoo! Booked Successfully")
-  navigate("/final-event");
-  }
+
+  toast.success("Proceed to confirm your booking")
+  navigate("/payment", { state: { booking: eventBooking } });
+  
 };
 
 const handleSeats=(n)=>{
@@ -62,6 +77,16 @@ const handleSeats=(n)=>{
     </div>
 
     <div className="mb-6">
+      <label className="block text-gray-700 font-medium mb-2">Theatre near Me: </label>
+      <select onChange={(e)=> setTheatre(e.target.value)} value={theatre} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        <option>Stein Auditorium</option>
+        <option>LTG Auditorium</option>
+        <option>Sri Ram centre</option>
+        <option>Akshara Auditorium</option>
+      </select>
+    </div>
+    
+<div className="mb-6">
       <label className="block text-gray-700 font-medium mb-2">Show Time</label>
       <select onChange={(e)=> setTime(e.target.value)} value={time} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
         <option>10:00 AM</option>
@@ -71,7 +96,6 @@ const handleSeats=(n)=>{
         <option>10:00 PM</option>
       </select>
     </div>
-
    <button onClick= {() => setOpen(!open)}id="dropdownHoverButton" data-dropdown-toggle="dropdownHover" data-dropdown-trigger="hover" className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button">Seats: {seats} <svg className="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
 <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4"/>
 </svg>
@@ -91,7 +115,8 @@ const handleSeats=(n)=>{
         </div>
       )}
 
-    {/* Submit Button */}
+ 
+    <p>Total Pament : {total}</p>
     <button
       type="submit" className=" my-6 w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-400 transition duration-200">
       Confirm Booking

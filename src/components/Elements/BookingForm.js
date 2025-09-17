@@ -17,13 +17,14 @@ const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
 const [time, setTime] = useState("8:00 AM");
 const [seats, setSeats] = useState(1);
 const [open, setOpen] = useState(false)
-
+const [theatre, setTheatre] = useState("PVR")
 const dispatch = useDispatch();
 const navigate = useNavigate();
 
 const {user} = useSelector(state => state.auth)
 console.log("handleSubmit fired. Current user:", user);
 
+const total = seats * (movie?.price || 0);
 
 const handleSubmit = async (e) => {
   e.preventDefault();
@@ -40,16 +41,22 @@ const handleSubmit = async (e) => {
   }
 
   // If user is logged in, proceed with booking
-  const bookingDetails = {
+  const bookingMovieDetails = {
+    type: "movie",
     movie: movie.name,
     date,
     time,
     seats,
+    theatre,
+    total,
+    PricePerSeats : movie.price
   };
 
-  dispatch(currentBooking(bookingDetails));
-  toast.success("Yahoo! Booked Successfully");
-  navigate("/final-movie");
+  dispatch(currentBooking(bookingMovieDetails));
+
+  toast.success("Proceed to confirm your payment");
+
+  navigate("/movie-pay", {state: {booking: bookingMovieDetails}});
   } catch (error) {
     toast.error("Something went wrong. Please try again", error.message)
   }
@@ -70,7 +77,17 @@ const handleSeats = (n)=> {
       <label className="block text-gray-700 font-medium mb-2">Date</label>
     <input type= "date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></input>
     </div>
-    
+    <div className="mb-6">
+      <label className="block text-gray-700 font-medium mb-2">Theatre near Me: </label>
+      <select onChange={(e)=> setTheatre(e.target.value)} value={theatre} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        <option>PVR</option>
+        <option>Cinepolis</option>
+        <option>IMAX 2D/3D</option>
+        <option>CineMax</option>
+        <option>INOX</option>
+        <option>Carnival Cinema</option>
+      </select>
+    </div>
     <div className="mb-6">
       <label className="block text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Time: </label>
     <select value={time} onChange={(e)=> setTime(e.target.value)}>

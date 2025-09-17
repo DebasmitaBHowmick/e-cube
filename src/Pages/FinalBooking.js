@@ -1,44 +1,20 @@
 import UseTitle from './../hooks/UseTitle';
 import QRCodeDisplay from './../components/Elements/QRCodeDisplay';
 import { useSelector } from 'react-redux';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { db} from '../Firebase/config';
-import { useEffect, useRef } from 'react';
+
 
 
 const FinalBooking = () => {
-UseTitle("your ticket for movie");
-const {currentBooking} = useSelector((state)=> state.bookings);
-const {user} = useSelector((state)=> state.auth);
-const hasSavedRef = useRef(false);
+UseTitle("Your ticket");
+const { currentBooking } = useSelector((s) => s.bookings);
 
-useEffect(() => {
-  
-if (!currentBooking || !user) return;
-
-    if (hasSavedRef.current) return;       // ✅ skip if already saved
-    hasSavedRef.current = true; 
-
-    const saveMovie = async () => {
-      try {
-        await addDoc(collection(db, "bookings"),{
-          uid: user.id,
-          type: "movie",
-          title: currentBooking.movie,
-          date: currentBooking.date,
-            time: currentBooking.time,
-            seats: currentBooking.seats,
-            createdAt: serverTimestamp(),
-            qrCode : JSON.stringify(currentBooking)
-        },)
-        
-      } catch (error) {
-        console.log(error)
-      }
-    };
-    saveMovie();
-  
-}, [currentBooking, user]);
+  if (!currentBooking) {
+    return (
+      <p className="text-2xl items-center dark:text-white font-extrabold text-center mt-20">
+        No booking found. Please book a ticket first.
+      </p>
+    );
+  }
 
 if (!currentBooking) return <p className='text-2xl items-center dark:text-white font-extrabold'>No booking Found. Please book a ticket first.</p>
   return (

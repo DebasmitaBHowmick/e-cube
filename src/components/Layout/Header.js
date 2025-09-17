@@ -1,6 +1,6 @@
 import Logo from "../assests/logo.png"
 import { useEffect, useState } from "react"
-import { Link, NavLink, useNavigate } from "react-router-dom"
+import { Link, NavLink,  useNavigate } from "react-router-dom"
 import { auth, Provider } from "../../Firebase/config";
 import { clearUser } from "../../redux/authSlice";
 import { signInWithPopup, signOut } from "firebase/auth";
@@ -8,8 +8,9 @@ import { useSelector, useDispatch } from 'react-redux';
 import { toast } from "react-toastify";
 
 const Header = () => {
-const [isDropDown, setIsDropDown] = useState(false);
-const [darkMode, setDarkMode] = useState(JSON.parse(localStorage.getItem("darkMode")) || true);
+
+
+const [darkMode, setDarkMode] = useState(JSON.parse(localStorage.getItem("darkMode")) || false);
 
 useEffect(()=> {
   JSON.stringify(localStorage.setItem("darkMode", darkMode));
@@ -52,14 +53,16 @@ const handleLogOut = async () => {
 const activeClass = "text-base block py-4 m-auto px-3 text-white bg-blue-700 rounded-sm md:bg-transparent md:text-blue-700 md:p-0 md:dark:text-blue-500";
 const inActiveClass = "text-base block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 md:dark:hover:text-black-500 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700";
 
-const [hidden, setHidden] = useState(false)
+const [hidden, setHidden] = useState(false);
+const [isDropDown, setIsDropDown] = useState (false);
+ 
 
   return (
     <header>
 <nav className="bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700">
   <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
     <Link to="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-        <img src={Logo} className="h-8" alt="e-cube" />
+        <img src={Logo} className="h-10 bg-blue-400" alt="e-cube" />
         <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">E-cube</span>
     </Link>
 
@@ -131,18 +134,20 @@ const [hidden, setHidden] = useState(false)
         </li>
         <li>
                    {/* <!-- Dropdown menu --> */}
-        <button onClick={() => setIsDropDown(!isDropDown)}id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbar" className="flex items-center justify-between w-full py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent bi bi-person-lines-fill"> <svg className="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+        <button onClick={() => setIsDropDown(!isDropDown)}id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbar" className="flex items-center justify-between w-full py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent">Profile <svg className="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4"/>
   </svg></button>
           {isDropDown && ( <div id="dropdownNavbar" className="z-10 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700 dark:divide-gray-600">
                 <ul className="py-2 text-sm text-gray-700 dark:text-gray-400" aria-labelledby="dropdownLargeButton">
                   {user ? (<>
+                  <li className="px-4 py-2 font-semibold text-gray-900 dark:text-white border-b dark:border-gray-600">
+            Hi, {user.name || user.displayName || "User"} 👋
+                </li>
                   <li>
-                    <Link to="/booking-history" onClick= {()=>setIsDropDown(false)}className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Booking History</Link>
+                    <Link to="/booking-history" onClick= {()=>setIsDropDown(false)}className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">My Bookings</Link>
                   </li>
                   <li>
-                    <button
-                      onClick={() => { handleLogOut(); setIsDropDown(false); }}
+                    <button onClick={() => { handleLogOut(); setIsDropDown(false); }}
                       className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">
                       Log out
                     </button>
