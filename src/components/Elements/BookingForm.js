@@ -22,7 +22,7 @@ const dispatch = useDispatch();
 const navigate = useNavigate();
 
 const {user} = useSelector(state => state.auth)
-console.log("handleSubmit fired. Current user:", user);
+
 
 const total = seats * (movie?.price || 0);
 
