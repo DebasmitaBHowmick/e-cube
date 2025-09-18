@@ -80,10 +80,11 @@ if (loading) {
             <p className="font-bold">
               {b.type === "movie" ? "🎬 Movie" : "🎟 Event"}: {b.title}
             </p>
-            <p>Date: {b.date}</p>
-            {b.time && <p>Time: {b.time}</p>}
-            <p>Seats: {b.seats}</p>
-
+            <p className="dark:text-white my-2">Date: {b.date}</p>
+            {b.time && <p className="dark:text-white">Time: {b.time}</p>}
+            <p className="dark:text-white my-2">Seats: {b.seats}</p>
+            <p className="dark:text-white my-2">Total amount paid: {b.total} </p>
+             <p className="dark:text-white my-2">ShowID : {b.showId}</p> 
             {b.qrCode && <div className="mt-4 flex justify-center">
           <QRCodeDisplay booking={JSON.parse(b.qrCode)} />
         </div>}

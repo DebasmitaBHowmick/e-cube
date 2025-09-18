@@ -72,7 +72,7 @@ const handleSeats = (n)=> {
     <div className="flex justify-center items-center min-h-screen bg-gray-100 dark:bg-slate-800">
       <form onSubmit={handleSubmit} className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
         
-          <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">Book your Tickets for: {movie.name} </h3>
+          <h3 className="text-3xl font-bold text-center text-blue-600 mb-8">Book your Tickets for: {movie.name} </h3>
     <div className="mb-4">
       <label className="block text-gray-700 font-medium mb-2">Date</label>
     <input type= "date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></input>
@@ -119,7 +119,7 @@ const handleSeats = (n)=> {
         </div>
       )}
   
-    
+     <p className='block text-gray-700 font-medium mb-2 my-2'>Total Pament : {total}</p>
     <button type="submit" className="text-white bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 text-sm text-center me-2 mb-2my-6 w-full bg-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 my-6">Confirm booking</button>
    </form>
     </div>

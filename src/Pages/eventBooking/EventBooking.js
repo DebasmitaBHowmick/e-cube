@@ -57,7 +57,7 @@ const handleSeats=(n)=>{
 }
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 dark:bg-slate-800">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 dark:bg-slate-800">
   <form onSubmit={handleSubmitEvent}className="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
 
     <h2 className="text-3xl font-bold text-center text-blue-600 mb-8">
@@ -116,9 +116,10 @@ const handleSeats=(n)=>{
       )}
 
  
-    <p>Total Pament : {total}</p>
+          <p className='block text-gray-700 font-medium mb-2 my-2'>Total Pament : {total}</p>
+
     <button
-      type="submit" className=" my-6 w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 focus:ring-2 focus:ring-blue-400 transition duration-200">
+      type="submit" className="text-white bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 text-sm text-center me-2 mb-2my-6 w-full bg-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 my-6">
       Confirm Booking
     </button>
   </form>

@@ -45,12 +45,13 @@ const PaymentComponent = () => {
 
     const bookingRef = await addDoc(collection(db, "bookings"), {
       id: user.id,
-      event: payment.event,
+      title: payment.event,
       date: payment.date,
       time: payment.time,
       seats: payment.seats,
       theatre: payment.theatre,
       total: payment.total ?? total,
+      showId: `SHOWUID-${Math.floor(Math.random()*10000000)}`,
       createdAt: serverTimestamp(),
       type: "event",
       qrCode: JSON.stringify(payment),

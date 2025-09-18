@@ -46,12 +46,13 @@ const MoviePayment = () => {
     const bookingRef = await addDoc(collection(db, "bookings"), {
       id: user.id,
       type: "movie",
-      movie: MoviePayment.movie,
+      title: MoviePayment.movie,
       date: MoviePayment.date,
       time: MoviePayment.time,
       seats: MoviePayment.seats,
       theatre: MoviePayment.theatre,
       total: MoviePayment.total ?? total,
+      showId: `SHOWUID-${Math.floor(Math.random()*10000000)}`,
       createdAt: serverTimestamp(),
       qrCode: JSON.stringify(MoviePayment),
     
