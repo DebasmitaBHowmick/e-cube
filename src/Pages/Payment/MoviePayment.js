@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useState, useCallback } from "react";
+import { useDispatch, useSelector, shallowEqual } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import {  addDoc, collection, serverTimestamp } from "firebase/firestore";
@@ -12,29 +12,48 @@ const MoviePayment = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { user } = useSelector((state) => state.auth);
-  const reduxBooking = useSelector((state) => state.bookings.currentBooking);
-  const total = useSelector((state) => state.bookings.total);
+  const { user } = useSelector((state) => ({ user: state.auth.user }), shallowEqual);
+   const { currentBooking: reduxBooking, total: reduxTotal } = useSelector(
+     (state) => ({
+       currentBooking: state.bookings.currentBooking,
+       total: state.bookings.total,
+     }),
+     shallowEqual
+   );
 
   const [isProcessing, setIsProcessing] = useState(false);
-  const [closeModal, setCloseModal] = useState(false);
+  const [closeModal, setCloseModal  ] = useState(false);
 
   // Booking info from route state or Redux
-  const MoviePayment = location.state?.booking || reduxBooking;
+  const booking = location.state?.booking || reduxBooking || null;
 
   // Fake payment simulation
-  const fakePayment = () =>
-    new Promise((resolve) => {
-      setTimeout(() => resolve(true));
-    });
+const fakePayment = useCallback(
+    () =>
+      new Promise((resolve) => {
+        setTimeout(() => resolve(true), 1200);
+      }),
+    []
+  );
 
   const handleMoviePayment = async (e) => {
     e.preventDefault();
 
-    if (!MoviePayment) {
+    if (!booking) {
       toast.error("No booking found to process payment.");
       return;
     }
+    const seats = booking.selectedSeats ?? booking.seats ?? [];
+    const totalAmount = booking.totalPrice ?? booking.total ?? reduxTotal ?? 0;
+      if (!Array.isArray(seats) || seats.length === 0) {
+          toast.error("No seats selected for payment.");
+          return;
+        }
+    
+        if (!user) {
+          toast.error("You must be logged in to complete payment.");
+          return;
+        };
 
     setIsProcessing(true);
 
@@ -44,22 +63,32 @@ const MoviePayment = () => {
       if (!success) throw new Error("Payment failed");
 
     const bookingRef = await addDoc(collection(db, "bookings"), {
-      id: user.id,
+      userId: user.id ?? user.uid ?? null,
       type: "movie",
-      title: MoviePayment.movie,
-      date: MoviePayment.date,
-      time: MoviePayment.time,
-      seats: MoviePayment.seats,
-      theatre: MoviePayment.theatre,
-      total: MoviePayment.total ?? total,
+      title: booking.movie,
+      date: booking.date,
+      time: booking.time,
+      seats,
+      theatre: booking.theatre,
+      total: totalAmount,
       showId: `SHOWUID-${Math.floor(Math.random()*10000000)}`,
       createdAt: serverTimestamp(),
-      qrCode: JSON.stringify(MoviePayment),
+      qrCode: JSON.stringify({
+        title: booking.movie,
+    date: booking.date,
+    time: booking.time,
+    seats: booking.selectedSeats ?? booking.seats,
+    theatre: booking.theatre,
+    total: booking.totalPrice ?? booking.total,
+    showId: `SHOWUID-${Math.floor(Math.random() * 10000000)}`
+      }),
+      rawPayload: booking, // store full booking snapshot if needed
     
     });
+          console.log("Booking saved with ID:", bookingRef.id);
 
-      // 3️⃣ Update Redux
-      dispatch(setCurrentBooking({ ...MoviePayment, firestoreId: bookingRef.id }));
+      // Update Redux
+      dispatch(setCurrentBooking({ ...booking, firestoreId: bookingRef.id }));
 
       toast.success("Payment successful! Booking saved.");
       navigate("/final-movie"); 
@@ -165,7 +194,7 @@ const MoviePayment = () => {
 
                 {/* Total */}
                 <p className="text-center mb-4 text-2xl font-semibold text-lime-500">
-                  ₹ {MoviePayment?.total ?? total}
+                  ₹ {booking?.totalPrice ?? booking?.total ?? reduxTotal ?? 0}
                 </p>
 
                 {/* Pay Button */}

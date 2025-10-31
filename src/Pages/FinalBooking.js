@@ -29,8 +29,11 @@ if (!currentBooking) return <p className='text-2xl items-center dark:text-white 
         </p>
         <p className="text-gray-600">Date: {currentBooking.date}</p>
         <p className="text-gray-600">Time: {currentBooking.time}</p>
-        <p className="text-gray-600">Seats: {currentBooking.seats}</p>
-
+        <p className="text-gray-600">Seats: {currentBooking.selectedSeats}</p>
+        <p className="text-gray-600">Total amount: {currentBooking.totalPrice}</p>
+        {currentBooking.theatre && (
+          <p className="text-gray-600">Theatre: {currentBooking.theatre}</p>
+        )}
         {/* QR Code */}
         <div className="mt-6 flex justify-center">
           <QRCodeDisplay booking={currentBooking} />

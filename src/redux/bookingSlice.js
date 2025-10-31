@@ -9,10 +9,16 @@ const bookingSlice = createSlice({
     },
     reducers: {
         currentBooking: (state, action) => {
-        const {movie, event, date, time, seats, pricePerSeats, theatre } = action.payload;
+        const {movie = null,
+            event = null,
+            date = null,
+            time = null,
+            selectedSeats = [],
+            totalPrice = 0,
+            theatre = null, } = action.payload;
 
-        const totalPrice = seats * pricePerSeats
-        state.currentBooking = {movie, event, date, time, seats, pricePerSeats, theatre };
+        //const totalPrice = seats * selectedSeats
+        state.currentBooking = {movie, event, date, time, selectedSeats, totalPrice, theatre };
         state.total = totalPrice;
         
     },

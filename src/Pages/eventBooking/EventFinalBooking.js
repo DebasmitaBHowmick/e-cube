@@ -23,7 +23,8 @@ const EventFinalBooking = () => {
         <p className="text-lg font-semibold text-gray-800">{currentBooking.event}</p>
         <p className="text-gray-600">Date: {currentBooking.date}</p>
         <p className="text-gray-600">Time: {currentBooking.time}</p>
-        <p className="text-gray-600">Seats: {currentBooking.seats}</p>
+        <p className="text-gray-600">Seats: {currentBooking.selectedSeats}</p>
+        <p className="text-gray-600">Total amount: {currentBooking.totalPrice}</p>
         {currentBooking.theatre && (
           <p className="text-gray-600">Theatre: {currentBooking.theatre}</p>
         )}
