@@ -23,7 +23,7 @@ useEffect(()=> {
       name:  auth.currentUser.displayName || "",
     })); // save user in Redux
       } else {
-        dispatch(clearUser()); // ✅ clear if logged out
+        dispatch(clearUser()); //  clear if logged out
       }
     });
 

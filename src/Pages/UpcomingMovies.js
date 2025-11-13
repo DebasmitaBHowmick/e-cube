@@ -1,4 +1,4 @@
-
+import { motion } from 'framer-motion';
 import UseTitle from './../hooks/UseTitle';
 import { useDispatch, useSelector} from 'react-redux';
 import { fetchUpcomingMovies } from '../redux/movieSlice';
@@ -33,9 +33,14 @@ if (status === "failed") return <p>{error}</p>
     <main>
       <div className='my-10 px-4'>
         <div className='mx-auto max-w-6xl flex flex-wrap justify-center gap-6'>
-      {upcoming.map((upcoming, index) => <div key={index}>
+      {upcoming.map((upcoming, index) => 
+        <motion.div key={index} className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow hover:shadow-lg hover:scale-105 transition-transform duration-200"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}>
         <UpcomingMovie upcoming= {upcoming}/>
-      </div>)}
+      </motion.div>)}
     </div>
       </div>
       

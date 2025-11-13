@@ -3,6 +3,7 @@ import MovieCard from './../components/Elements/MovieCard';
 import { useEffect } from "react";
 import { fetchLatestMovies } from "../redux/movieSlice";
 import UseTitle from "../hooks/UseTitle";
+import { motion } from 'framer-motion';
 
 const HomePage = () => {
 UseTitle("Home");
@@ -34,7 +35,14 @@ if (status === "failed") return <p className="dark: text-white text-5xl text-cen
 
     <div className="my-10 px-4">
       <div className="mx-auto max-w-6xl flex flex-wrap justify-center gap-8">
-            {latest.map((movie, index) => <div key={index}>{<MovieCard movie = {movie}/>}</div>)}
+            {latest.map((movie, index) =>
+              
+              <motion.div key={index} className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow hover:shadow-lg hover:scale-105 transition-transform duration-200"
+               initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}>
+                {<MovieCard movie = {movie}/>}</motion.div>)}
       </div>
     </div>
       
